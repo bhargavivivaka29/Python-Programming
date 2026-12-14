@@ -685,3 +685,32 @@ This batch contains programs from **36 to 67**, covering different types of digi
 
 **IF Statement — Batch 3: Character & String Problems**
 
+## Practical Python Examples
+
+This section covers beginner-friendly Python programs and real-world programming concepts.
+
+### 1. Even or Odd Number
+Check whether a number is even or odd using the modulo operator.
+
+### 2. Simple Calculator
+Perform addition, subtraction, multiplication, and division.
+
+### 3. Student Grade Calculator
+Calculate grades based on student marks using conditional statements.
+
+### 4. Number Guessing Game
+Practice loops and conditional statements through a simple guessing game.
+
+### 5. Word Counter
+Count the number of words in a given sentence using Python string operations.
+
+### Concepts Covered
+- Variables and Data Types
+- Conditional Statements
+- Loops
+- Functions
+- Lists and Dictionaries
+- Strings
+- Basic Problem Solving
+
+More examples will be added as the learning journey progresses.
