@@ -1,4 +1,3 @@
-
 import unittest
 from student_marks_analyzer import calculate_grade
 
