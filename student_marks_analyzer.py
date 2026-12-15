@@ -1,4 +1,7 @@
 
+import csv
+
+
 def calculate_grade(percentage):
     if percentage >= 90:
         return "A+"
@@ -30,14 +33,13 @@ def analyze_student(name):
 
     total = sum(marks)
     average = total / len(marks)
-    percentage = average
 
     return {
         "name": name,
         "total": total,
         "average": average,
-        "percentage": percentage,
-        "grade": calculate_grade(percentage)
+        "percentage": average,
+        "grade": calculate_grade(average)
     }
 
 
@@ -51,14 +53,31 @@ def display_results(results):
         print(f"Grade: {result['grade']}")
 
 
-if __name__ == "__main__":
+def export_to_csv(results):
+    if not results:
+        print("No student records to export.")
+        return
+
+    with open("student_results.csv", "w", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=["name", "total", "average", "percentage", "grade"]
+        )
+        writer.writeheader()
+        writer.writerows(results)
+
+    print("Results exported to student_results.csv successfully!")
+
+
+def main():
     students = []
 
     while True:
         print("\n===== STUDENT MARKS ANALYZER =====")
         print("1. Add Student")
         print("2. View All Results")
-        print("3. Exit")
+        print("3. Export Results to CSV")
+        print("4. Exit")
 
         choice = input("Choose an option: ")
 
@@ -71,14 +90,18 @@ if __name__ == "__main__":
                 print("Name cannot be empty.")
 
         elif choice == "2":
-            if students:
-                display_results(students)
-            else:
-                print("No student records available.")
+            display_results(students)
 
         elif choice == "3":
+            export_to_csv(students)
+
+        elif choice == "4":
             print("Thank you for using Student Marks Analyzer!")
             break
 
         else:
-            print("Invalid choice. Select 1, 2 or 3.")
+            print("Invalid choice. Select 1, 2, 3 or 4.")
+
+
+if __name__ == "__main__":
+    main()
