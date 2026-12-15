@@ -10,48 +10,75 @@ def calculate_grade(percentage):
         return "C"
     elif percentage >= 50:
         return "D"
-    else:
-        return "Needs Improvement"
-
-
-def analyze_student(name, marks):
-    total = sum(marks)
-    average = total / len(marks)
-    percentage = (total / (len(marks) * 100)) * 100
-
-    print("\n--- STUDENT RESULT ---")
-    print("Name:", name)
-    print("Total Marks:", total)
-    print("Average:", round(average, 2))
-    print("Percentage:", round(percentage, 2), "%")
-    print("Grade:", calculate_grade(percentage))
+    return "Needs Improvement"
 
 
 def get_valid_marks(subject):
     while True:
         try:
             mark = float(input(f"Enter {subject} marks (0-100): "))
-
-            if not 0 <= mark <= 100:
-                print("Error: Marks must be between 0 and 100.")
-                continue
-
-            return mark
-
+            if 0 <= mark <= 100:
+                return mark
+            print("Marks must be between 0 and 100.")
         except ValueError:
-            print("Error: Please enter a valid number.")
+            print("Please enter a valid number.")
+
+
+def analyze_student(name):
+    subjects = ["Python", "SQL", "Statistics", "Excel", "Power BI"]
+    marks = [get_valid_marks(subject) for subject in subjects]
+
+    total = sum(marks)
+    average = total / len(marks)
+    percentage = average
+
+    return {
+        "name": name,
+        "total": total,
+        "average": average,
+        "percentage": percentage,
+        "grade": calculate_grade(percentage)
+    }
+
+
+def display_results(results):
+    print("\n===== STUDENT RESULTS =====")
+    for result in results:
+        print(f"\nName: {result['name']}")
+        print(f"Total: {result['total']}")
+        print(f"Average: {result['average']:.2f}")
+        print(f"Percentage: {result['percentage']:.2f}%")
+        print(f"Grade: {result['grade']}")
 
 
 if __name__ == "__main__":
-    student_name = input("Enter student name: ").strip()
+    students = []
 
-    if not student_name:
-        print("Error: Student name cannot be empty.")
-    else:
-        subjects = ["Python", "SQL", "Statistics", "Excel", "Power BI"]
-        marks = []
+    while True:
+        print("\n===== STUDENT MARKS ANALYZER =====")
+        print("1. Add Student")
+        print("2. View All Results")
+        print("3. Exit")
 
-        for subject in subjects:
-            marks.append(get_valid_marks(subject))
+        choice = input("Choose an option: ")
 
-        analyze_student(student_name, marks)
+        if choice == "1":
+            name = input("Enter student name: ").strip()
+            if name:
+                students.append(analyze_student(name))
+                print("Student result added successfully!")
+            else:
+                print("Name cannot be empty.")
+
+        elif choice == "2":
+            if students:
+                display_results(students)
+            else:
+                print("No student records available.")
+
+        elif choice == "3":
+            print("Thank you for using Student Marks Analyzer!")
+            break
+
+        else:
+            print("Invalid choice. Select 1, 2 or 3.")
